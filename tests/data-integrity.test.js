@@ -57,6 +57,9 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
     assert.ok(html.includes('mailto:minato.works.lab@gmail.com'), `${name}: contact email missing`);
   }
 
+  // index.html cross-tool flow hint
+  assert.ok(indexHtml.includes('class="tools-flow-hint"'), 'index.html should include cross-tool workflow hint');
+
   // index.html JSON-LD WebSite & Organization
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, 'JSON-LD missing in index.html');
