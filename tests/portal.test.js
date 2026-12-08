@@ -1,0 +1,125 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+
+function createPortalSandbox() {
+  const listeners = new Map();
+
+  class ElementMock {
+    constructor(tagName, id = null) {
+      this.tagName = tagName.toUpperCase();
+      this.id = id;
+      this.children = [];
+      this.attrs = {};
+      this.hidden = false;
+      this.className = '';
+      this._textContent = '';
+    }
+    set textContent(v) {
+      this._textContent = String(v);
+    }
+    get textContent() {
+      if (this.children.length === 0) return this._textContent;
+      return this._textContent + this.children.map((c) => c.textContent).join('');
+    }
+    setAttribute(k, v) {
+      this.attrs[k] = String(v);
+    }
+    getAttribute(k) {
+      return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null;
+    }
+    appendChild(child) {
+      this.children.push(child);
+      return child;
+    }
+    removeChild(child) {
+      const idx = this.children.indexOf(child);
+      if (idx >= 0) this.children.splice(idx, 1);
+      return child;
+    }
+    get firstChild() {
+      return this.children[0] || null;
+    }
+  }
+
+  const byId = new Map([
+    ['tools-grid', new ElementMock('div', 'tools-grid')],
+    ['coming-soon-list', new ElementMock('div', 'coming-soon-list')],
+    ['active-tool-count', new ElementMock('span', 'active-tool-count')]
+  ]);
+
+  const documentMock = {
+    readyState: 'loading',
+    getElementById: (id) => byId.get(id) || null,
+    createElement: (tag) => new ElementMock(tag),
+    addEventListener: (type, fn) => {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(fn);
+    }
+  };
+
+  const windowMock = {
+    document: documentMock,
+    URL
+  };
+  windowMock.window = windowMock;
+  windowMock.globalThis = windowMock;
+
+  const toolsCode = fs.readFileSync(path.join(ROOT, 'data', 'tools.js'), 'utf8');
+  const appCode = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'app.js'), 'utf8');
+  vm.runInNewContext(toolsCode, windowMock);
+  vm.runInNewContext(appCode, windowMock);
+
+  for (const fn of listeners.get('DOMContentLoaded') || []) fn();
+
+  return {
+    app: windowMock.MINATO_PORTAL_APP,
+    byId
+  };
+}
+
+test('portal app.js: renders active and coming_soon tools dynamically', () => {
+  const sb = createPortalSandbox();
+  const grid = sb.byId.get('tools-grid');
+  const coming = sb.byId.get('coming-soon-list');
+  const count = sb.byId.get('active-tool-count');
+
+  assert.equal(grid.children.length, 2);
+  assert.equal(coming.children.length, 1);
+  assert.equal(coming.hidden, false);
+  assert.equal(count.textContent, '2ツール公開中');
+  assert.ok(grid.textContent.includes('フリマ送料 最安シミュレーター'));
+  assert.ok(grid.textContent.includes('フリマ利益・売価逆算シミュレーター'));
+  assert.ok(coming.textContent.includes('ポイント還元・実質価格チェッカー（企画中）'));
+});
+
+test('portal app.js: rejects unsafe URLs (javascript:, http:, invalid schema)', () => {
+  const sb = createPortalSandbox();
+
+  assert.equal(sb.app.isSafeHttpsUrl('https://minato-works-lab.github.io/'), true);
+  assert.equal(sb.app.isSafeHttpsUrl('javascript:alert(1)'), false);
+  assert.equal(sb.app.isSafeHttpsUrl('http://example.com/'), false);
+  assert.equal(sb.app.isSafeHttpsUrl('data:text/html,<script>'), false);
+
+  assert.equal(
+    sb.app.validateToolsData({
+      TOOLS: [
+        {
+          id: 'evil',
+          status: 'active',
+          title: 'Evil',
+          url: 'javascript:alert(1)',
+          tags: [],
+          description: 'desc'
+        }
+      ]
+    }),
+    false
+  );
+});
