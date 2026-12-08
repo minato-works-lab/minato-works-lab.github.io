@@ -256,6 +256,13 @@ body {
   color: var(--text-main);
 }
 
+.tools-flow-hint {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .section-count {
   font-size: 12px;
   font-weight: 700;
