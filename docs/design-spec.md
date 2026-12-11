@@ -62,7 +62,7 @@ IIFE により `Object.freeze` された `window.MINATO_PORTAL_DATA` を公開�
 ## 5. セキュリティ・SEO・テスト
 
 - **XSS / CSP:** `innerHTML`・`eval` を一切使用せず、`createElement`＋`textContent` のみで DOM を構築。`<meta http-equiv="Content-Security-Policy">` を `index.html`・`privacy.html` の双方に設定。
-- **計測・SEO:** 両ページに GTM（`GTM-TTFPQK7Z` の `<head>` スニペットおよび `<body>` 直後の `<noscript>`）・GSC 認証タグを配置し、`index.html` へ `WebSite` / `Organization` JSON-LD を埋め込み。
+- **計測・SEO:** 両ページに GTM（`GTM-KCWZ9M5N` の `<head>` スニペットおよび `<body>` 直後の `<noscript>`）・GSC 認証タグを配置し、`index.html` へ `WebSite` / `Organization` JSON-LD を埋め込み。
 - **テスト実行:**
   ```bash
   node --test tests/*.test.js

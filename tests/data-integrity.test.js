@@ -44,11 +44,11 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
       `${name}: GSC tag missing`
     );
     assert.ok(
-      html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-TTFPQK7Z'),
+      html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KCWZ9M5N'),
       `${name}: GTM script missing`
     );
     assert.ok(
-      html.includes('https://www.googletagmanager.com/ns.html?id=GTM-TTFPQK7Z'),
+      html.includes('https://www.googletagmanager.com/ns.html?id=GTM-KCWZ9M5N'),
       `${name}: GTM noscript iframe missing`
     );
     assert.ok(html.includes('http-equiv="Content-Security-Policy"'), `${name}: CSP missing`);
