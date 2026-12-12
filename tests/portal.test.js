@@ -95,8 +95,17 @@ test('portal app.js: renders active and coming_soon tools dynamically', () => {
   assert.equal(coming.hidden, false);
   assert.equal(count.textContent, '2ツール公開中');
   assert.ok(grid.textContent.includes('フリマ送料 最安シミュレーター'));
-  assert.ok(grid.textContent.includes('フリマ利益・売価逆算シミュレーター'));
-  assert.ok(coming.textContent.includes('ポイント還元・実質価格チェッカー（企画中）'));
+  assert.ok(grid.textContent.includes('フリマ利益シミュレーター'));
+  assert.ok(coming.textContent.includes('ポイント還元・実質価格チェッカー'));
+  assert.ok(coming.textContent.includes('企画中'));
+
+  const firstCardTop = grid.children[0].children[0];
+  assert.equal(firstCardTop.className, 'tool-card-top');
+  assert.equal(firstCardTop.children[0].className, 'tool-category');
+  assert.equal(firstCardTop.children[0].textContent, 'フリマ・送料比較');
+  assert.equal(firstCardTop.children[1].className, 'tool-verified-date');
+  assert.equal(firstCardTop.children[1].textContent, '送料2026/12/03確認');
+  assert.equal(grid.children[0].textContent.includes('tool-tag'), false);
 });
 
 test('portal app.js: rejects unsafe URLs (javascript:, http:, invalid schema)', () => {

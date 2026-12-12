@@ -57,8 +57,18 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
     assert.ok(html.includes('mailto:minato.works.lab@gmail.com'), `${name}: contact email missing`);
   }
 
-  // index.html cross-tool flow hint
+  // index.html cross-tool flow hint & static fallback match data/tools.js
   assert.ok(indexHtml.includes('class="tools-flow-hint"'), 'index.html should include cross-tool workflow hint');
+  const data = loadToolsData();
+  for (const tool of data.TOOLS) {
+    assert.ok(indexHtml.includes(tool.title), `index.html fallback should include tool title: ${tool.title}`);
+  }
+
+  // CSS layout & accessibility invariants (mobile non-sticky header, desktop sticky, reduced motion)
+  const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'styles.css'), 'utf8');
+  assert.ok(css.includes('position: static;'), 'CSS should keep mobile .site-header non-sticky');
+  assert.ok(css.includes('@media (min-width: 1024px)'), 'CSS should restore desktop sticky header at >= 1024px');
+  assert.ok(css.includes('prefers-reduced-motion: reduce'), 'CSS should respect prefers-reduced-motion');
 
   // index.html JSON-LD WebSite & Organization
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

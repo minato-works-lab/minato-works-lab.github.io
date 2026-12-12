@@ -33,14 +33,14 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCWZ9M5N" height="0" width="0" class="gtm-noscript" title="Google Tag Manager"></iframe></noscript>
 
   <!-- Header -->
-  <header class="site-header">
+  <header id="top" class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand-link">
-        <div class="brand-mark" aria-hidden="true">M</div>
-        <div class="brand-text">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">
           <span class="brand-name">Minato Works</span>
           <span class="brand-sub">登録不要・無料のWebツール集</span>
-        </div>
+        </span>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="./#tools-section" class="nav-link">ツール一覧</a>
@@ -55,7 +55,7 @@
       <a href="./" class="breadcrumb-link">← Minato Works トップページへ戻る</a>
     </div>
 
-    <article class="policy-card">
+    <article class="policy-article">
       <h1 class="policy-title">プライバシーポリシー・免責事項</h1>
       <p class="policy-updated">最終改定日：2026年12月</p>
 
@@ -127,11 +127,21 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 Minato Works</span>
-      <div class="footer-links">
-        <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
-        <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>
-        <a href="mailto:minato.works.lab@gmail.com" class="footer-link">お問い合わせ</a>
+      <div class="footer-group footer-tools">
+        <span class="footer-sources-label">公開ツール</span>
+        <div class="footer-links-row">
+          <a href="./" class="footer-link">Minato Works トップ</a>
+          <a href="https://minato-works-lab.github.io/furima-shipping-calc/" class="footer-link">フリマ送料 最安シミュレーター</a>
+          <a href="https://minato-works-lab.github.io/furima-profit-calc/" class="footer-link">フリマ利益シミュレーター</a>
+        </div>
+      </div>
+      <div class="footer-group footer-meta">
+        <span>運営：Minato Works（ミナト）｜© 2026 Minato Works</span>
+        <div class="footer-links">
+          <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
+          <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>
+          <a href="mailto:minato.works.lab@gmail.com" class="footer-link">お問い合わせ</a>
+        </div>
       </div>
     </div>
   </footer>

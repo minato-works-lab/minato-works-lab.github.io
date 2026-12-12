@@ -55,15 +55,18 @@
     const card = createEl('article', { className: 'tool-card' });
 
     const topRow = createEl('div', { className: 'tool-card-top' });
-    const tagRow = createEl('div', { className: 'tag-row' });
-    for (const tagText of tool.tags) {
-      tagRow.appendChild(createEl('span', { className: 'tool-tag', text: String(tagText) }));
+    if (tool.tags.length > 0) {
+      topRow.appendChild(
+        createEl('span', {
+          className: 'tool-category',
+          text: tool.tags.map((t) => String(t)).join('・')
+        })
+      );
     }
-    topRow.appendChild(tagRow);
 
     if (tool.updatedLabel) {
       topRow.appendChild(
-        createEl('span', { className: 'tool-status-badge', text: tool.updatedLabel })
+        createEl('span', { className: 'tool-verified-date', text: tool.updatedLabel })
       );
     }
 
