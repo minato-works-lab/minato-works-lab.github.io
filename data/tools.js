@@ -18,16 +18,16 @@
       url: 'https://minato-works-lab.github.io/furima-profit-calc/',
       tags: Object.freeze(['フリマ', '利益計算']),
       updatedLabel: '手数料 2026/12/06・送料 12/03 確認',
-      description: '手数料と送料を引いた手取り・逆算売価を見る'
+      description: '手取りと、必要な売価を計算'
     }),
     Object.freeze({
-      id: 'point-effective-price-checker',
+      id: 'furima-template-maker',
       status: 'coming_soon',
-      title: 'ポイント還元・実質価格チェッカー',
+      title: 'フリマ出品文・取引メッセージ作成ツール',
       url: null,
-      tags: Object.freeze(['お買い物', '実質価格']),
+      tags: Object.freeze(['フリマ', '出品文・メッセージ']),
       updatedLabel: '準備中',
-      description: 'ポイント還元率・上限を加味した実質負担額を比較できるツールを準備中です。'
+      description: '商品説明文・値下げ交渉の返信・発送や評価の取引メッセージを、選んでワンタップでコピーできるツールを準備中です。'
     })
   ]);
 

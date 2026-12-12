@@ -50,8 +50,7 @@ function createPortalSandbox() {
 
   const byId = new Map([
     ['tools-grid', new ElementMock('div', 'tools-grid')],
-    ['coming-soon-list', new ElementMock('div', 'coming-soon-list')],
-    ['active-tool-count', new ElementMock('span', 'active-tool-count')]
+    ['coming-soon-list', new ElementMock('div', 'coming-soon-list')]
   ]);
 
   const documentMock = {
@@ -88,15 +87,14 @@ test('portal app.js: renders active and coming_soon tools dynamically', () => {
   const sb = createPortalSandbox();
   const grid = sb.byId.get('tools-grid');
   const coming = sb.byId.get('coming-soon-list');
-  const count = sb.byId.get('active-tool-count');
 
   assert.equal(grid.children.length, 2);
   assert.equal(coming.children.length, 1);
   assert.equal(coming.hidden, false);
-  assert.equal(count.textContent, '2ツール公開中');
   assert.ok(grid.textContent.includes('フリマ送料 最安シミュレーター'));
   assert.ok(grid.textContent.includes('フリマ利益シミュレーター'));
-  assert.ok(coming.textContent.includes('ポイント還元・実質価格チェッカー'));
+  assert.ok(grid.textContent.includes('手取りと、必要な売価を計算'));
+  assert.ok(coming.textContent.includes('フリマ出品文・取引メッセージ作成ツール'));
   assert.ok(coming.textContent.includes('準備中'));
 
   const firstCard = grid.children[0];
@@ -108,6 +106,13 @@ test('portal app.js: renders active and coming_soon tools dynamically', () => {
   assert.equal(firstCard.children[0].children[1].className, 'tool-desc');
   assert.equal(firstCard.children[0].children[2].className, 'tool-meta');
   assert.equal(firstCard.children[1].className, 'tool-card-arrow');
+
+  const secondMeta = grid.children[1].children[0].children[2];
+  assert.equal(secondMeta.children.length, 2);
+  assert.equal(secondMeta.children[0].className, 'tool-meta-chunk');
+  assert.equal(secondMeta.children[0].textContent, '手数料 2026/12/06');
+  assert.equal(secondMeta.children[1].className, 'tool-meta-chunk');
+  assert.equal(secondMeta.children[1].textContent, '送料 12/03 確認');
 });
 
 test('portal app.js: rejects unsafe URLs (javascript:, http:, invalid schema)', () => {

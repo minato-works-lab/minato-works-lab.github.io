@@ -62,7 +62,12 @@
     body.appendChild(createEl('p', { className: 'tool-desc', text: tool.description }));
 
     if (tool.updatedLabel) {
-      body.appendChild(createEl('span', { className: 'tool-meta', text: tool.updatedLabel }));
+      const metaEl = createEl('span', { className: 'tool-meta' });
+      const chunks = String(tool.updatedLabel).split('・').map((c) => c.trim()).filter(Boolean);
+      for (const chunk of chunks) {
+        metaEl.appendChild(createEl('span', { className: 'tool-meta-chunk', text: chunk }));
+      }
+      body.appendChild(metaEl);
     }
 
     const arrow = createEl('span', {

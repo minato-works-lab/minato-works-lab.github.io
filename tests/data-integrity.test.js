@@ -60,6 +60,9 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
   // index.html cross-tool flow hint & static fallback match data/tools.js & compact hub order
   assert.ok(indexHtml.includes('class="tools-flow-hint"'), 'index.html should include cross-tool workflow hint');
   assert.equal(indexHtml.includes('<nav class="header-nav"'), false, 'index.html should omit noisy top nav links');
+  assert.equal(indexHtml.includes('id="active-tool-count"'), false, 'index.html should omit redundant tool count badge');
+  assert.ok(indexHtml.includes('サイト内リンク'), 'index.html footer should label section as サイト内リンク');
+  assert.ok(privacyHtml.includes('サイト内リンク'), 'privacy.html footer should label section as サイト内リンク');
   assert.ok(
     indexHtml.indexOf('id="tools-grid"') < indexHtml.indexOf('class="tools-flow-hint"'),
     'flow hint should appear below active tool cards'

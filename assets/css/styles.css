@@ -176,10 +176,8 @@ body {
 .section-header {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
   margin-bottom: 10px;
-  flex-wrap: wrap;
 }
 
 .section-heading {
@@ -194,14 +192,6 @@ body {
   .section-heading {
     font-size: 18px;
   }
-}
-
-.section-count {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 /* Tools Grid (Compact Full-Card Link Hub) */
@@ -292,10 +282,17 @@ body {
 }
 
 .tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
   font-size: 12.5px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
+}
+
+.tool-meta-chunk {
+  white-space: nowrap;
 }
 
 .tool-card-arrow {
