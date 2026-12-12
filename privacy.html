@@ -42,11 +42,6 @@
           <span class="brand-sub">登録不要・無料のWebツール集</span>
         </span>
       </a>
-      <nav class="header-nav" aria-label="メインナビゲーション">
-        <a href="./#tools-section" class="nav-link">ツール一覧</a>
-        <a href="./privacy.html" class="nav-link" aria-current="page">プライバシーポリシー</a>
-        <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
-      </nav>
     </div>
   </header>
 
@@ -85,7 +80,10 @@
       <section class="policy-section">
         <h2>3. 入力データの取り扱いについて</h2>
         <p>
-          当サイトで提供する各シミュレーターの計算処理は、すべて利用者のブラウザ上で完結しており、入力されたサイズ・重量・販売価格・原価等の数値データが外部サーバーへ送信・収集されることはありません。
+          当サイトで提供する各シミュレーターの計算処理は、すべて利用者のブラウザ上で完結しており、入力されたサイズ・重量・販売価格・原価等を当サイトの独自サーバーへ送信・保存することはありません。
+        </p>
+        <p>
+          ただし、ツール間連携リンク（送料シミュレーターから利益シミュレーターへの条件引き継ぎ等）では、選択された送料区分や金額をURLパラメータで受け渡すため、アクセス解析（GA4/GTM）の閲覧URL情報にこれらのパラメータが含まれる場合があります。
         </p>
         <p>
           なお、利便性向上のために提供している入力条件の保持機能（<code>localStorage</code>）は、利用者が画面上の「入力条件を保存する」トグルを明示的に ON にした場合のみブラウザ内に保存されます。トグルを OFF に戻した場合、保存されたデータは即座に破棄されます。
@@ -136,7 +134,10 @@
         </div>
       </div>
       <div class="footer-group footer-meta">
-        <span>運営：Minato Works（ミナト）｜© 2026 Minato Works</span>
+        <div class="footer-brand-row">
+          <span class="footer-nowrap">運営：Minato Works（ミナト）</span>
+          <span class="footer-nowrap">© 2026 Minato Works</span>
+        </div>
         <div class="footer-links">
           <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
           <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>

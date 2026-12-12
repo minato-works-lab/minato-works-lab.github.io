@@ -97,15 +97,17 @@ test('portal app.js: renders active and coming_soon tools dynamically', () => {
   assert.ok(grid.textContent.includes('フリマ送料 最安シミュレーター'));
   assert.ok(grid.textContent.includes('フリマ利益シミュレーター'));
   assert.ok(coming.textContent.includes('ポイント還元・実質価格チェッカー'));
-  assert.ok(coming.textContent.includes('企画中'));
+  assert.ok(coming.textContent.includes('準備中'));
 
-  const firstCardTop = grid.children[0].children[0];
-  assert.equal(firstCardTop.className, 'tool-card-top');
-  assert.equal(firstCardTop.children[0].className, 'tool-category');
-  assert.equal(firstCardTop.children[0].textContent, 'フリマ・送料比較');
-  assert.equal(firstCardTop.children[1].className, 'tool-verified-date');
-  assert.equal(firstCardTop.children[1].textContent, '送料2026/12/03確認');
-  assert.equal(grid.children[0].textContent.includes('tool-tag'), false);
+  const firstCard = grid.children[0];
+  assert.equal(firstCard.tagName, 'A');
+  assert.equal(firstCard.className, 'tool-card');
+  assert.equal(firstCard.getAttribute('href'), 'https://minato-works-lab.github.io/furima-shipping-calc/');
+  assert.equal(firstCard.children[0].className, 'tool-card-body');
+  assert.equal(firstCard.children[0].children[0].className, 'tool-title');
+  assert.equal(firstCard.children[0].children[1].className, 'tool-desc');
+  assert.equal(firstCard.children[0].children[2].className, 'tool-meta');
+  assert.equal(firstCard.children[1].className, 'tool-card-arrow');
 });
 
 test('portal app.js: rejects unsafe URLs (javascript:, http:, invalid schema)', () => {

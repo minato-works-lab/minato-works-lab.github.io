@@ -57,12 +57,27 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
     assert.ok(html.includes('mailto:minato.works.lab@gmail.com'), `${name}: contact email missing`);
   }
 
-  // index.html cross-tool flow hint & static fallback match data/tools.js
+  // index.html cross-tool flow hint & static fallback match data/tools.js & compact hub order
   assert.ok(indexHtml.includes('class="tools-flow-hint"'), 'index.html should include cross-tool workflow hint');
+  assert.equal(indexHtml.includes('<nav class="header-nav"'), false, 'index.html should omit noisy top nav links');
+  assert.ok(
+    indexHtml.indexOf('id="tools-grid"') < indexHtml.indexOf('class="tools-flow-hint"'),
+    'flow hint should appear below active tool cards'
+  );
+  assert.ok(
+    indexHtml.indexOf('class="content-section principles-section"') < indexHtml.indexOf('id="coming-soon-list"'),
+    'coming soon section should appear after operating policy at bottom'
+  );
   const data = loadToolsData();
   for (const tool of data.TOOLS) {
     assert.ok(indexHtml.includes(tool.title), `index.html fallback should include tool title: ${tool.title}`);
   }
+
+  // privacy.html URL parameter disclosure
+  assert.ok(
+    privacyHtml.includes('URLパラメータ'),
+    'privacy.html Section 3 should disclose cross-tool URL parameters in GA4/GTM'
+  );
 
   // CSS layout & accessibility invariants (mobile non-sticky header, desktop sticky, reduced motion)
   const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'styles.css'), 'utf8');

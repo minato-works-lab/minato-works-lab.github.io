@@ -52,39 +52,27 @@
   }
 
   function buildActiveCard(tool) {
-    const card = createEl('article', { className: 'tool-card' });
-
-    const topRow = createEl('div', { className: 'tool-card-top' });
-    if (tool.tags.length > 0) {
-      topRow.appendChild(
-        createEl('span', {
-          className: 'tool-category',
-          text: tool.tags.map((t) => String(t)).join('・')
-        })
-      );
-    }
-
-    if (tool.updatedLabel) {
-      topRow.appendChild(
-        createEl('span', { className: 'tool-verified-date', text: tool.updatedLabel })
-      );
-    }
-
-    const title = createEl('h3', { className: 'tool-title', text: tool.title });
-    const desc = createEl('p', { className: 'tool-desc', text: tool.description });
-
-    const footer = createEl('div', { className: 'tool-card-footer' });
-    const link = createEl('a', {
-      className: 'tool-cta-btn',
-      text: 'ツールを開く →',
+    const card = createEl('a', {
+      className: 'tool-card',
       attrs: { href: tool.url }
     });
-    footer.appendChild(link);
 
-    card.appendChild(topRow);
-    card.appendChild(title);
-    card.appendChild(desc);
-    card.appendChild(footer);
+    const body = createEl('div', { className: 'tool-card-body' });
+    body.appendChild(createEl('h3', { className: 'tool-title', text: tool.title }));
+    body.appendChild(createEl('p', { className: 'tool-desc', text: tool.description }));
+
+    if (tool.updatedLabel) {
+      body.appendChild(createEl('span', { className: 'tool-meta', text: tool.updatedLabel }));
+    }
+
+    const arrow = createEl('span', {
+      className: 'tool-card-arrow',
+      text: '→',
+      attrs: { 'aria-hidden': 'true' }
+    });
+
+    card.appendChild(body);
+    card.appendChild(arrow);
     return card;
   }
 
@@ -93,7 +81,7 @@
     const head = createEl('div', { className: 'coming-head' });
 
     head.appendChild(
-      createEl('span', { className: 'coming-badge', text: tool.updatedLabel || '企画中' })
+      createEl('span', { className: 'coming-badge', text: tool.updatedLabel || '準備中' })
     );
     head.appendChild(createEl('h3', { className: 'coming-title', text: tool.title }));
 

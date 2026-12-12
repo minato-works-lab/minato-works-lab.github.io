@@ -67,83 +67,70 @@
           <span class="brand-sub">登録不要・無料のWebツール集</span>
         </span>
       </a>
-      <nav class="header-nav" aria-label="メインナビゲーション">
-        <a href="#tools-section" class="nav-link" aria-current="page">ツール一覧</a>
-        <a href="./privacy.html" class="nav-link">プライバシーポリシー</a>
-        <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
-      </nav>
     </div>
   </header>
 
   <main class="container main-content">
-    <!-- Compact Flat Intro -->
-    <section class="portal-intro" aria-label="サイト概要">
-      <h1 class="hero-title">日々の面倒を小さく解決する、登録不要・無料のWebツール集</h1>
-      <p class="hero-lead">各社公式ガイドの一次情報ベースで随時更新。計算は端末内で完結し、入力データを外部送信しません。</p>
-    </section>
-
-    <!-- Tools List -->
+    <!-- Tools List (First View Hub) -->
     <section id="tools-section" aria-label="公開中のWebツール一覧">
       <div class="section-header">
-        <h2 class="section-heading">公開中のWebツール</h2>
+        <h1 class="section-heading">公開中のWebツール</h1>
         <span id="active-tool-count" class="section-count">2ツール公開中</span>
       </div>
-      <p class="tools-flow-hint">連携ヒント：「送料シミュレーター」で最安発送を判定したあと、ワンタップで「利益計算」へ送料条件を引き継げます。</p>
       <div id="tools-grid" class="tools-grid">
-        <article class="tool-card">
-          <div class="tool-card-top">
-            <span class="tool-category">フリマ・送料比較</span>
-            <span class="tool-verified-date">送料2026/12/03確認</span>
+        <a href="https://minato-works-lab.github.io/furima-shipping-calc/" class="tool-card">
+          <div class="tool-card-body">
+            <h3 class="tool-title">フリマ送料 最安シミュレーター</h3>
+            <p class="tool-desc">一番安い送り方を3社一括で探す（資材代込み）</p>
+            <span class="tool-meta">送料 2026/12/03 確認</span>
           </div>
-          <h3 class="tool-title">フリマ送料 最安シミュレーター</h3>
-          <p class="tool-desc">メルカリ・楽天ラクマ・Yahoo!フリマの専用BOX代込み実質最安送料を3秒で判定。「あと少し薄くすると安くなる」節約アドバイス付き。</p>
-          <div class="tool-card-footer">
-            <a href="https://minato-works-lab.github.io/furima-shipping-calc/" class="tool-cta-btn">ツールを開く →</a>
+          <span class="tool-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://minato-works-lab.github.io/furima-profit-calc/" class="tool-card">
+          <div class="tool-card-body">
+            <h3 class="tool-title">フリマ利益シミュレーター</h3>
+            <p class="tool-desc">手数料と送料を引いた手取り・逆算売価を見る</p>
+            <span class="tool-meta">手数料 2026/12/06・送料 12/03 確認</span>
           </div>
-        </article>
-        <article class="tool-card">
-          <div class="tool-card-top">
-            <span class="tool-category">フリマ・利益計算</span>
-            <span class="tool-verified-date">手数料2026/12/06・送料12/03確認</span>
-          </div>
-          <h3 class="tool-title">フリマ利益シミュレーター</h3>
-          <p class="tool-desc">販売価格からの手取り計算（順算）と目標手取りからの出品価格逆算を3社一括比較。ラクマ6段階手数料・Yahoo!端数仕様・10%値下げ試算に対応。</p>
-          <div class="tool-card-footer">
-            <a href="https://minato-works-lab.github.io/furima-profit-calc/" class="tool-cta-btn">ツールを開く →</a>
-          </div>
-        </article>
+          <span class="tool-card-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
-      <div id="coming-soon-list" class="coming-soon-list">
-        <article class="coming-card">
-          <div class="coming-head">
-            <span class="coming-badge">企画中</span>
-            <h3 class="coming-title">ポイント還元・実質価格チェッカー</h3>
-          </div>
-          <p class="coming-desc">ECモールやキャンペーンのポイント還元率・上限を加味した「実質負担額」を瞬時に比較できるツールを準備中です。</p>
-        </article>
-      </div>
+      <p class="tools-flow-hint">送料シミュレーターで選んだ条件は、そのまま利益計算へ引き継げます。</p>
     </section>
 
     <!-- Operating Policy -->
-    <section class="content-section principles-section" aria-label="運営ポリシー">
-      <h2 class="section-heading">Minato Works 運営ポリシー</h2>
-      <p class="principles-meta">運営者：ミナト（Minato Works）｜日々の生活や出品作業で感じる「少しの計算・確認の手間」をなくすため、以下の3原則でツールを制作しています。</p>
+    <section class="content-section principles-section" aria-label="Minato Works の方針">
+      <h2 class="section-heading">Minato Works の方針</h2>
       <div class="principles-grid">
         <div class="principle-item">
-          <span class="principle-num">01 / 安心・プライバシー</span>
-          <h3 class="principle-title">登録不要・ブラウザ完結</h3>
-          <p class="principle-desc">会員登録やアプリインストールは不要です。入力された計算データは外部サーバーへ送信せず、お使いのブラウザ内で完結します。</p>
+          <span class="principle-num">01</span>
+          <h3 class="principle-title">登録不要・端末内で計算</h3>
+          <p class="principle-desc">会員登録やアプリは不要です。入力値の計算はお使いのブラウザ内で完結します。</p>
         </div>
         <div class="principle-item">
-          <span class="principle-num">02 / 信頼性</span>
-          <h3 class="principle-title">一次情報ベースの定期保守</h3>
-          <p class="principle-desc">各サービスの公式ガイド・ヘルプなどの一次情報をもとに料金・ルールを確認日付きで掲載し、改定時は速やかに見直します。</p>
+          <span class="principle-num">02</span>
+          <h3 class="principle-title">公式料金を確認日付きで掲載</h3>
+          <p class="principle-desc">各社の公式ガイドをもとに料金やルールを随時見直しています。</p>
         </div>
         <div class="principle-item">
-          <span class="principle-num">03 / 使いやすさ</span>
-          <h3 class="principle-title">3秒で完結するシンプルUI</h3>
-          <p class="principle-desc">スマホ片手でも迷わず直感的に操作できるよう、装飾を抑えた見やすいレイアウトと最小限の入力ステップを徹底しています。</p>
+          <span class="principle-num">03</span>
+          <h3 class="principle-title">3秒で選べるシンプル設計</h3>
+          <p class="principle-desc">スマホ片手でも迷わず比較できるよう、最小限の入力に絞っています。</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Tools -->
+    <section class="content-section upcoming-section" aria-label="今後の開発予定">
+      <h2 class="upcoming-heading">今後の開発予定</h2>
+      <div id="coming-soon-list" class="coming-soon-list">
+        <article class="coming-card">
+          <div class="coming-head">
+            <span class="coming-badge">準備中</span>
+            <h3 class="coming-title">ポイント還元・実質価格チェッカー</h3>
+          </div>
+          <p class="coming-desc">ポイント還元率・上限を加味した実質負担額を比較できるツールを準備中です。</p>
+        </article>
       </div>
     </section>
   </main>
@@ -160,7 +147,10 @@
         </div>
       </div>
       <div class="footer-group footer-meta">
-        <span>運営：Minato Works（ミナト）｜© 2026 Minato Works</span>
+        <div class="footer-brand-row">
+          <span class="footer-nowrap">運営：Minato Works（ミナト）</span>
+          <span class="footer-nowrap">© 2026 Minato Works</span>
+        </div>
         <div class="footer-links">
           <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
           <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>
