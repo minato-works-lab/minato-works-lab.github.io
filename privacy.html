@@ -33,20 +33,15 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCWZ9M5N" height="0" width="0" class="gtm-noscript" title="Google Tag Manager"></iframe></noscript>
 
   <!-- Header -->
-  <header class="site-header">
+  <header id="top" class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand-link">
-        <div class="brand-mark" aria-hidden="true">M</div>
-        <div class="brand-text">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">
           <span class="brand-name">Minato Works</span>
           <span class="brand-sub">登録不要・無料のWebツール集</span>
-        </div>
+        </span>
       </a>
-      <nav class="header-nav" aria-label="メインナビゲーション">
-        <a href="./#tools-section" class="nav-link">ツール一覧</a>
-        <a href="./privacy.html" class="nav-link" aria-current="page">プライバシーポリシー</a>
-        <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
-      </nav>
     </div>
   </header>
 
@@ -55,7 +50,7 @@
       <a href="./" class="breadcrumb-link">← Minato Works トップページへ戻る</a>
     </div>
 
-    <article class="policy-card">
+    <article class="policy-article">
       <h1 class="policy-title">プライバシーポリシー・免責事項</h1>
       <p class="policy-updated">最終改定日：2026年12月</p>
 
@@ -85,7 +80,10 @@
       <section class="policy-section">
         <h2>3. 入力データの取り扱いについて</h2>
         <p>
-          当サイトで提供する各シミュレーターの計算処理は、すべて利用者のブラウザ上で完結しており、入力されたサイズ・重量・販売価格・原価等の数値データが外部サーバーへ送信・収集されることはありません。
+          当サイトで提供する各シミュレーターの計算処理は、すべて利用者のブラウザ上で完結しており、入力されたサイズ・重量・販売価格・原価等を当サイトの独自サーバーへ送信・保存することはありません。
+        </p>
+        <p>
+          ただし、ツール間連携リンク（送料シミュレーターから利益シミュレーターへの条件引き継ぎ等）では、選択された送料区分や金額をURLパラメータで受け渡すため、アクセス解析（GA4/GTM）の閲覧URL情報にこれらのパラメータが含まれる場合があります。
         </p>
         <p>
           なお、利便性向上のために提供している入力条件の保持機能（<code>localStorage</code>）は、利用者が画面上の「入力条件を保存する」トグルを明示的に ON にした場合のみブラウザ内に保存されます。トグルを OFF に戻した場合、保存されたデータは即座に破棄されます。
@@ -127,11 +125,24 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 Minato Works</span>
-      <div class="footer-links">
-        <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
-        <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>
-        <a href="mailto:minato.works.lab@gmail.com" class="footer-link">お問い合わせ</a>
+      <div class="footer-group footer-tools">
+        <span class="footer-sources-label">サイト内リンク</span>
+        <div class="footer-links-row">
+          <a href="./" class="footer-link">Minato Works トップ</a>
+          <a href="https://minato-works-lab.github.io/furima-shipping-calc/" class="footer-link">フリマ送料 最安シミュレーター</a>
+          <a href="https://minato-works-lab.github.io/furima-profit-calc/" class="footer-link">フリマ利益シミュレーター</a>
+        </div>
+      </div>
+      <div class="footer-group footer-meta">
+        <div class="footer-brand-row">
+          <span class="footer-nowrap">運営：Minato Works（ミナト）</span>
+          <span class="footer-nowrap">© 2026 Minato Works</span>
+        </div>
+        <div class="footer-links">
+          <a href="./privacy.html" class="footer-link">プライバシーポリシー</a>
+          <a href="https://x.com/minato_work_lab" target="_blank" rel="noopener noreferrer" class="footer-link">X (@minato_work_lab)</a>
+          <a href="mailto:minato.works.lab@gmail.com" class="footer-link">お問い合わせ</a>
+        </div>
       </div>
     </div>
   </footer>
