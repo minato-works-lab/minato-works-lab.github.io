@@ -50,7 +50,8 @@ function createPortalSandbox() {
 
   const byId = new Map([
     ['tools-grid', new ElementMock('div', 'tools-grid')],
-    ['coming-soon-list', new ElementMock('div', 'coming-soon-list')]
+    ['coming-soon-list', new ElementMock('div', 'coming-soon-list')],
+    ['upcoming-section', new ElementMock('section', 'upcoming-section')]
   ]);
 
   const documentMock = {
@@ -83,19 +84,20 @@ function createPortalSandbox() {
   };
 }
 
-test('portal app.js: renders active and coming_soon tools dynamically', () => {
+test('portal app.js: renders 3 active tools dynamically and hides empty upcoming section', () => {
   const sb = createPortalSandbox();
   const grid = sb.byId.get('tools-grid');
   const coming = sb.byId.get('coming-soon-list');
+  const upcomingSection = sb.byId.get('upcoming-section');
 
-  assert.equal(grid.children.length, 2);
-  assert.equal(coming.children.length, 1);
-  assert.equal(coming.hidden, false);
+  assert.equal(grid.children.length, 3);
+  assert.equal(coming.children.length, 0);
+  assert.equal(coming.hidden, true);
+  assert.equal(upcomingSection.hidden, true);
   assert.ok(grid.textContent.includes('フリマ送料 最安シミュレーター'));
   assert.ok(grid.textContent.includes('フリマ利益シミュレーター'));
   assert.ok(grid.textContent.includes('手取りと、必要な売価を計算'));
-  assert.ok(coming.textContent.includes('フリマ出品文・取引メッセージ作成ツール'));
-  assert.ok(coming.textContent.includes('準備中'));
+  assert.ok(grid.textContent.includes('フリマ出品文・取引メッセージ作成'));
 
   const firstCard = grid.children[0];
   assert.equal(firstCard.tagName, 'A');
