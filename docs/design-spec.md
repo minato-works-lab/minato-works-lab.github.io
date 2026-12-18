@@ -29,7 +29,7 @@ minato-works-lab.github.io/
 ├── favicon.svg                 # SVGファビコン
 ├── og-image.png                # 1200×630px OGPカード画像
 ├── robots.txt                  # クローラー制御
-├── sitemap.xml                 # サイトマップ（index.html, privacy.html）
+├── sitemap.xml                 # サイトマップ（ポータルおよび公開中ツール全URL）
 └── tests/
     ├── data-integrity.test.js  # スキーマ・メタタグ・SEO・CSS・ハブ構造・ポリシー検証
     └── portal.test.js          # カード全体<a>描画・準備中描画・XSS/不正URL防御テスト
