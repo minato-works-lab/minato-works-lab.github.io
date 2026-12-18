@@ -131,4 +131,11 @@ test('static SEO & asset files: favicon.svg, og-image.png (1200x630), robots.txt
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.ok(sitemap.includes('<loc>https://minato-works-lab.github.io/</loc>'));
   assert.ok(sitemap.includes('<loc>https://minato-works-lab.github.io/privacy.html</loc>'));
+  const data = loadToolsData();
+  for (const tool of data.TOOLS.filter((t) => t.status === 'active')) {
+    assert.ok(
+      sitemap.includes(`<loc>${tool.url}</loc>`),
+      `sitemap.xml should include active tool URL: ${tool.url}`
+    );
+  }
 });
