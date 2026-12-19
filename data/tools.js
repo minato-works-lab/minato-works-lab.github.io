@@ -22,12 +22,12 @@
     }),
     Object.freeze({
       id: 'furima-template-maker',
-      status: 'coming_soon',
-      title: 'フリマ出品文・取引メッセージ作成ツール',
-      url: null,
+      status: 'active',
+      title: 'フリマ出品文・取引メッセージ作成',
+      url: 'https://minato-works-lab.github.io/furima-template-maker/',
       tags: Object.freeze(['フリマ', '出品文・メッセージ']),
-      updatedLabel: '準備中',
-      description: '商品説明文・値下げ交渉の返信・発送や評価の取引メッセージを、選んでワンタップでコピーできるツールを準備中です。'
+      updatedLabel: '出品文・返信・取引文',
+      description: '商品説明文・値下げ返信・取引文をワンタップ作成'
     })
   ]);
 

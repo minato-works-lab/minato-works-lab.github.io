@@ -99,6 +99,7 @@
   function renderTools(data) {
     const elGrid = document.getElementById('tools-grid');
     const elComing = document.getElementById('coming-soon-list');
+    const elUpcomingSection = document.getElementById('upcoming-section');
     const elCount = document.getElementById('active-tool-count');
     if (!elGrid) return;
 
@@ -116,6 +117,10 @@
 
     if (elCount) {
       elCount.textContent = `${activeTools.length}ツール公開中`;
+    }
+
+    if (elUpcomingSection) {
+      elUpcomingSection.hidden = comingTools.length === 0;
     }
 
     if (elComing) {

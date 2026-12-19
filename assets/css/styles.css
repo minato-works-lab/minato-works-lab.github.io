@@ -208,6 +208,12 @@ body {
   }
 }
 
+@media (min-width: 1024px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .tool-card {
   display: flex;
   align-items: center;
@@ -395,6 +401,10 @@ body {
 .upcoming-section {
   padding-top: 20px;
   border-top: 1px solid var(--border-hairline);
+}
+
+.upcoming-section[hidden] {
+  display: none;
 }
 
 .upcoming-heading {

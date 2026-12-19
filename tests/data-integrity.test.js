@@ -24,11 +24,12 @@ test('tools.js: schema, active tools, and coming soon item integrity', () => {
 
   const active = data.TOOLS.filter((t) => t.status === 'active');
   const coming = data.TOOLS.filter((t) => t.status === 'coming_soon');
-  assert.equal(active.length, 2);
-  assert.equal(coming.length, 1);
+  assert.equal(active.length, 3);
+  assert.equal(coming.length, 0);
 
   assert.equal(active[0].url, 'https://minato-works-lab.github.io/furima-shipping-calc/');
   assert.equal(active[1].url, 'https://minato-works-lab.github.io/furima-profit-calc/');
+  assert.equal(active[2].url, 'https://minato-works-lab.github.io/furima-template-maker/');
 });
 
 test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and required texts', () => {
