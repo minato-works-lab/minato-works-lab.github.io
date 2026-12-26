@@ -52,7 +52,23 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
       html.includes('https://www.googletagmanager.com/ns.html?id=GTM-KCWZ9M5N'),
       `${name}: GTM noscript iframe missing`
     );
+    assert.ok(
+      html.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8892239425269161'),
+      `${name}: AdSense review script missing`
+    );
     assert.ok(html.includes('http-equiv="Content-Security-Policy"'), `${name}: CSP missing`);
+    for (const domain of [
+      'https://pagead2.googlesyndication.com',
+      'https://adservice.google.com',
+      'https://tpc.googlesyndication.com',
+      'https://googleads.g.doubleclick.net',
+      'https://www.google.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
+      'https://csi.gstatic.com'
+    ]) {
+      assert.ok(html.includes(domain), `${name}: CSP missing AdSense domain ${domain}`);
+    }
     assert.ok(!html.includes('cdn.tailwindcss.com'), `${name}: Tailwind CDN prohibited`);
     assert.ok(html.includes('https://x.com/minato_work_lab'), `${name}: X link missing`);
     assert.ok(html.includes('mailto:minato.works.lab@gmail.com'), `${name}: contact email missing`);
@@ -104,6 +120,9 @@ test('index.html & privacy.html: GSC, GTM (head+noscript), CSP, JSON-LD, and req
   );
   assert.ok(privacyHtml.includes('1. アクセス解析ツールについて'));
   assert.ok(privacyHtml.includes('2. 広告・アフィリエイトプログラムについて'));
+  assert.ok(privacyHtml.includes('Google AdSense'));
+  assert.ok(privacyHtml.includes('Cookie'));
+  assert.ok(privacyHtml.includes('https://adssettings.google.com/'));
   assert.ok(privacyHtml.includes('3. 入力データの取り扱いについて'));
   assert.ok(privacyHtml.includes('4. 免責事項'));
   assert.ok(privacyHtml.includes('5. 著作権について'));
@@ -139,4 +158,7 @@ test('static SEO & asset files: favicon.svg, og-image.png (1200x630), robots.txt
       `sitemap.xml should include active tool URL: ${tool.url}`
     );
   }
+
+  const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8').trim();
+  assert.equal(adsTxt, 'google.com, pub-8892239425269161, DIRECT, f08c47fec0942fa0');
 });
