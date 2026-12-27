@@ -109,12 +109,15 @@ test('portal app.js: renders 3 active tools dynamically and hides empty upcoming
   assert.equal(firstCard.children[0].children[2].className, 'tool-meta');
   assert.equal(firstCard.children[1].className, 'tool-card-arrow');
 
+  const firstMeta = firstCard.children[0].children[2];
+  assert.equal(firstMeta.textContent, '送料 2026/12/28 確認');
+
   const secondMeta = grid.children[1].children[0].children[2];
   assert.equal(secondMeta.children.length, 2);
   assert.equal(secondMeta.children[0].className, 'tool-meta-chunk');
   assert.equal(secondMeta.children[0].textContent, '手数料 2026/12/06');
   assert.equal(secondMeta.children[1].className, 'tool-meta-chunk');
-  assert.equal(secondMeta.children[1].textContent, '送料 12/03 確認');
+  assert.equal(secondMeta.children[1].textContent, '送料 12/28 確認');
 });
 
 test('portal app.js: rejects unsafe URLs (javascript:, http:, invalid schema)', () => {

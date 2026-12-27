@@ -2,7 +2,7 @@
 
 - **公開URL:** `https://minato-works-lab.github.io/`
 - **対象リポジトリ:** `minato-works-lab.github.io`
-- **最終更新:** 2026年12月14日
+- **最終更新:** 2026年12月28日
 
 ---
 
@@ -41,7 +41,7 @@ minato-works-lab.github.io/
 
 IIFE により `Object.freeze` された `window.MINATO_PORTAL_DATA` を公開しており、`TOOLS` 配列へ 1 オブジェクト追加するだけで新しい公開ツールまたは開発予定ツールを自動反映できる。
 
-- **`status: 'active'`:** 公開中カードとして `#tools-grid` にカード全体がタップ可能な `<a class="tool-card">` として描画。`url` は `https://` スキームのみ許可。タイトル・1行説明（`.tool-desc`）・確認日チャンク（`.tool-meta` 内の `.tool-meta-chunk` により `送料 12/03 確認` 等が途中で割れないよう制御）・右矢印アイコン（`.tool-card-arrow`）の最小構成で1枚約100px前後に収める。
+- **`status: 'active'`:** 公開中カードとして `#tools-grid` にカード全体がタップ可能な `<a class="tool-card">` として描画。`url` は `https://` スキームのみ許可。タイトル・1行説明（`.tool-desc`）・確認日チャンク（`.tool-meta` 内の `.tool-meta-chunk` により `送料 12/28 確認` 等が途中で割れないよう制御）・右矢印アイコン（`.tool-card-arrow`）の最小構成で1枚約100px前後に収める。
 - **`status: 'coming_soon'`:** 最下部の控えめな「今後の開発予定」セクション（`#upcoming-section` / `#coming-soon-list`）にニュートラルな `.coming-card` として描画。`coming_soon` が 0件のときは `#upcoming-section` に `hidden` 属性を付与して非表示とする。
 
 ---

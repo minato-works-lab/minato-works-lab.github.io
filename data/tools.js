@@ -8,7 +8,7 @@
       title: 'フリマ送料 最安シミュレーター',
       url: 'https://minato-works-lab.github.io/furima-shipping-calc/',
       tags: Object.freeze(['フリマ', '送料比較']),
-      updatedLabel: '送料 2026/12/03 確認',
+      updatedLabel: '送料 2026/12/28 確認',
       description: '一番安い送り方を3社一括で探す（資材代込み）'
     }),
     Object.freeze({
@@ -17,7 +17,7 @@
       title: 'フリマ利益シミュレーター',
       url: 'https://minato-works-lab.github.io/furima-profit-calc/',
       tags: Object.freeze(['フリマ', '利益計算']),
-      updatedLabel: '手数料 2026/12/06・送料 12/03 確認',
+      updatedLabel: '手数料 2026/12/06・送料 12/28 確認',
       description: '手取りと、必要な売価を計算'
     }),
     Object.freeze({
